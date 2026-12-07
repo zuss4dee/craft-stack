@@ -1,0 +1,5 @@
+node_modules/
+.audit-artifacts/
+.playwright-artifacts/
+*.log
+.DS_Store

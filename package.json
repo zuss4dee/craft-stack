@@ -1,0 +1,14 @@
+{
+  "name": "craft-stack",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "gstack-style design engineering toolkit: slash commands, distilled craft skills, and a headless Playwright + axe-core visual audit gate.",
+  "scripts": {
+    "audit": "node scripts/visual-audit.mjs"
+  },
+  "dependencies": {
+    "axe-core": "^4.10.3",
+    "playwright": "^1.52.0"
+  }
+}

@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# craft-stack installer (gstack-style)
+# Installs slash commands, design-craft skill, and visual-audit.mjs globally
+# or into a target repository with --local [dir].
+
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+MODE="global"
+LOCAL_TARGET=""
+SKIP_DEPS=0
+UNINSTALL=0
+
+COMMANDS=(
+  "design-spec.md"
+  "design-build.md"
+  "design-review.md"
+  "design-fix.md"
+  "gen-ui.md"
+  "motion-clone.md"
+)
+
+usage() {
+  cat <<'EOF'
+craft-stack setup — Install slash commands, design-craft skill, and visual-audit runner
+
+Usage:
+  ./setup                     Install globally (~/.craft-stack + ~/.agents + ~/.claude + ~/.codex + ~/.gemini)
+  ./setup --local [dir]       Install locally into a repository (defaults to current working directory)
+  ./setup --skip-deps         Skip installing Playwright + axe-core npm dependencies in ~/.craft-stack
+  ./setup --uninstall         Remove global craft-stack installation
+  ./setup --help              Show this help
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --local)
+      MODE="local"
+      if [[ $# -gt 1 && ! "$2" =~ ^-- ]]; then
+        LOCAL_TARGET="$2"
+        shift
+      else
+        LOCAL_TARGET="$(pwd)"
+      fi
+      ;;
+    --skip-deps)
+      SKIP_DEPS=1
+      ;;
+    --uninstall)
+      UNINSTALL=1
+      ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
+    *)
+      echo "Unknown option: $1" >&2
+      usage >&2
+      exit 1
+      ;;
+  esac
+  shift
+done
+
+copy_tree() {
+  local src="$1"
+  local dst="$2"
+  rm -rf "$dst"
+  mkdir -p "$(dirname "$dst")"
+  cp -R "$src" "$dst"
+}
+
+link_file() {
+  local src="$1"
+  local dst="$2"
+  mkdir -p "$(dirname "$dst")"
+  rm -rf "$dst"
+  ln -s "$src" "$dst"
+}
+
+install_runtime_deps() {
+  local runtime_dir="$1"
+  if [[ "$SKIP_DEPS" -eq 1 ]]; then
+    echo "  [skip] Skipping npm dependency installation (--skip-deps)"
+    return
+  fi
+
+  if ! command -v node >/dev/null 2>&1 || ! command -v npm >/dev/null 2>&1; then
+    echo "  [warn] node/npm not found; install Node 20+ and run 'npm install' inside $runtime_dir"
+    return
+  fi
+
+  if [[ -d "$runtime_dir/node_modules/playwright" && -d "$runtime_dir/node_modules/axe-core" ]]; then
+    echo "  [ok]   Playwright + axe-core already installed in $runtime_dir/node_modules"
+  else
+    echo "  [deps] Installing playwright + axe-core in $runtime_dir..."
+    (cd "$runtime_dir" && npm install --omit=dev --no-audit --no-fund >/dev/null)
+    echo "  [ok]   Installed playwright + axe-core"
+  fi
+
+  # Verify Chromium cache exists; only download if missing
+  local has_chromium=0
+  for cache_dir in "${PLAYWRIGHT_BROWSERS_PATH:-}" "$HOME/Library/Caches/ms-playwright" "$HOME/.cache/ms-playwright"; do
+    if [[ -n "$cache_dir" && -d "$cache_dir" ]] && ls "$cache_dir" 2>/dev/null | grep -q '^chromium'; then
+      has_chromium=1
+      break
+    fi
+  done
+
+  if [[ "$has_chromium" -eq 1 ]]; then
+    echo "  [ok]   Playwright Chromium browser binary detected in cache"
+  else
+    echo "  [deps] Installing Playwright Chromium browser..."
+    (cd "$runtime_dir" && npx playwright install chromium >/dev/null)
+    echo "  [ok]   Playwright Chromium installed"
+  fi
+}
+
+if [[ "$UNINSTALL" -eq 1 ]]; then
+  echo "Uninstalling global craft-stack..."
+  for dir in "$HOME/.agents/commands" "$HOME/.claude/commands"; do
+    for cmd in "${COMMANDS[@]}"; do
+      rm -f "$dir/$cmd"
+    done
+  done
+  for skill_dir in \
+    "$HOME/.agents/skills/design-craft" \
+    "$HOME/.claude/skills/design-craft" \
+    "$HOME/.codex/skills/design-craft" \
+    "$HOME/.gemini/skills/design-craft"; do
+    if [[ -L "$skill_dir" ]]; then
+      rm -f "$skill_dir"
+    fi
+  done
+  rm -rf "$HOME/.craft-stack"
+  echo "Done. Global craft-stack removed."
+  exit 0
+fi
+
+if [[ "$MODE" == "local" ]]; then
+  TARGET="$(cd "$LOCAL_TARGET" && pwd)"
+  echo "Installing craft-stack locally into: $TARGET"
+
+  # 1. Local runtime scripts
+  mkdir -p "$TARGET/.craft-stack/scripts"
+  cp "$REPO_DIR/scripts/visual-audit.mjs" "$TARGET/.craft-stack/scripts/visual-audit.mjs"
+  chmod +x "$TARGET/.craft-stack/scripts/visual-audit.mjs"
+
+  # 2. Local commands & skills for Paradev (.agents) and Claude Code (.claude)
+  for base in "$TARGET/.agents" "$TARGET/.claude"; do
+    mkdir -p "$base/commands" "$base/skills"
+    for cmd in "${COMMANDS[@]}"; do
+      cp "$REPO_DIR/commands/$cmd" "$base/commands/$cmd"
+    done
+    copy_tree "$REPO_DIR/skills/design-craft" "$base/skills/design-craft"
+  done
+
+  echo ""
+  echo "Local craft-stack install complete:"
+  echo "  - Slash commands: $TARGET/.agents/commands/ & $TARGET/.claude/commands/"
+  echo "  - Skill:          $TARGET/.agents/skills/design-craft & $TARGET/.claude/skills/design-craft"
+  echo "  - Visual audit:   $TARGET/.craft-stack/scripts/visual-audit.mjs"
+  echo ""
+  echo "Trigger via /design-spec, /design-build, /design-review, /design-fix, /gen-ui, /motion-clone"
+  exit 0
+fi
+
+# Global install
+CRAFT_HOME="$HOME/.craft-stack"
+echo "Installing craft-stack globally into: $CRAFT_HOME"
+
+mkdir -p "$CRAFT_HOME"
+copy_tree "$REPO_DIR/commands" "$CRAFT_HOME/commands"
+copy_tree "$REPO_DIR/skills" "$CRAFT_HOME/skills"
+copy_tree "$REPO_DIR/scripts" "$CRAFT_HOME/scripts"
+cp "$REPO_DIR/package.json" "$CRAFT_HOME/package.json"
+chmod +x "$CRAFT_HOME/scripts/visual-audit.mjs"
+
+# Link slash commands into Paradev (~/.agents/commands) and Claude Code (~/.claude/commands)
+for cmd_dir in "$HOME/.agents/commands" "$HOME/.claude/commands"; do
+  mkdir -p "$cmd_dir"
+  for cmd in "${COMMANDS[@]}"; do
+    link_file "$CRAFT_HOME/commands/$cmd" "$cmd_dir/$cmd"
+  done
+done
+
+# Link design-craft skill across agent runtimes (Paradev/Agents, Claude, Codex, Gemini)
+for skill_root in \
+  "$HOME/.agents/skills" \
+  "$HOME/.claude/skills" \
+  "$HOME/.codex/skills" \
+  "$HOME/.gemini/skills"; do
+  if [[ -d "$(dirname "$skill_root")" ]]; then
+    mkdir -p "$skill_root"
+    link_file "$CRAFT_HOME/skills/design-craft" "$skill_root/design-craft"
+  fi
+done
+
+install_runtime_deps "$CRAFT_HOME"
+
+echo ""
+echo "Global craft-stack install complete:"
+echo "  - Runtime home:   $CRAFT_HOME"
+echo "  - Slash commands: ~/.agents/commands/ & ~/.claude/commands/"
+echo "      /design-spec   /design-build   /design-review"
+echo "      /design-fix    /gen-ui         /motion-clone"
+echo "  - Skills linked:  ~/.agents/skills/design-craft, ~/.claude/skills/design-craft,"
+echo "                    ~/.codex/skills/design-craft, ~/.gemini/skills/design-craft"
+echo "  - Audit engine:   node ~/.craft-stack/scripts/visual-audit.mjs --url http://localhost:3000"
