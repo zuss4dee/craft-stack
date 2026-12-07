@@ -42,7 +42,7 @@ node "$AUDIT_SCRIPT" \
 2. **Open every PNG screenshot in `/tmp/craft-audit/` directly** (`read_file` on each PNG) and visually audit:
    - Hierarchy & above-the-fold clarity
    - Card/box count (Law 8 — eliminate nested cards & boxes around lists/stats)
-   - Casing (Law 1), padding asymmetry `px > py` (Law 4), `tabular-nums` alignment (Law 5), `items-baseline` on mixed-size text (Law 6), concentric radii (Law 9)
+   - Casing (Law 1), padding asymmetry `px > py` (Law 4), `tabular-nums` alignment (Law 5), `items-baseline` on mixed-size text (Law 6), concentric radii (Law 9), and 1:1 icon optical craft (Law 12 — right optical cut `16px @ 1.25px` vs `24px @ 1.5px`, unified stroke weight, clean `>= 3u` gaps, zero crushed/distorted SVGs)
    - Dark mode surface lift & hairline legibility vs light mode
    - Narrow split (`840px`) and mobile (`390px`) wrapping, truncation (`min-w-0`), and touch target sizing
 

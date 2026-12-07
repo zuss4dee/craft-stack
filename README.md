@@ -1,6 +1,6 @@
 # craft-stack
 
-A `gstack`-style design engineering toolkit for Paradev, Claude Code, Codex, and Gemini CLI — combining **6 executable slash commands**, a distilled **`design-craft` skill** (synthesizing Apple HIG fluid physics, the 15 Craft Laws, glass/surface restraint, and role-based typography), and a **headless Playwright + `axe-core` visual audit gate**.
+A `gstack`-style design engineering toolkit for Paradev, Claude Code, Codex, and Gemini CLI — combining **6 executable slash commands**, a distilled **`design-craft` skill** (synthesizing Apple HIG fluid physics, the 15 Craft Laws, Cursor/Minor Adventures icon-building craft, glass/surface restraint, and role-based typography), and a **headless Playwright + `axe-core` visual audit gate**.
 
 ---
 
@@ -58,6 +58,7 @@ craft-stack/
 │       ├── SKILL.md
 │       └── references/
 │           ├── 15-craft-laws.md
+│           ├── icon-building-system.md
 │           ├── agent-callable-ui.md
 │           ├── loaders-and-motion.md
 │           ├── stack-and-primitives.md
@@ -96,6 +97,7 @@ Every run checks:
 ## Upstream Distillations & Attribution
 
 `craft-stack` distills and unifies the sharpest rules from:
+- **[The Making of Cursor's Icons — Marek Minor / Minor Adventures](https://www.minoradventures.co/blog/the-making-of-cursors-icons)** — Complete custom icon-building system: two optical grids (`16px @ 1.25px` / `24px @ 1.5px`), exact four optical shapes (`13×13` / `14×14` / `14×11` / `11×14` and `19×19` / `21×21` / `21×17` / `17×21`), `0°/90°/45°` rounded technical construction, ink-trap optical breaks, junction stroke thinning, 5-tier dot ladder (`1.5`–`4.0px`), `>= 3u` minimum cuts, 3-file Figma consistency infrastructure, codepoint-preserving migration, companion site, and automated single-command `ship it` release pipeline.
 - **[emilkowalski/skills](https://github.com/emilkowalski/skills)** — Frequency-gated animation, strong custom curves, `:active` tactile press (`scale(0.97)`), no `scale(0)` / `ease-in`, origin-aware popovers, `@starting-style`, and Apple WWDC *Designing Fluid Interfaces* (springs, momentum projection, rubber-banding, optical typography).
 - **[ibelick/skills](https://github.com/ibelick/skills)** — Anti-slop UI baseline (`h-dvh`, `size-*`, `cn()`, fixed `z-index`), compositor-only motion performance, FLIP batching, and native HTML accessibility discipline.
 - **[Mihirmodi27/interface-skills](https://github.com/Mihirmodi27/interface-skills)** — Four-level elevation bundles, unboxed content / one-object card law, dark-theme lightening lift, one-light layered shadows, real glass material (`blur + saturate + defensive tint + hairline + shadow + fallback order`), and role-based typographic systems.

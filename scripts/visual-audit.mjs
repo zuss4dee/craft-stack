@@ -323,6 +323,43 @@ async function runCraftHeuristics(page) {
       });
     }
 
+    // 6. Icon optical craft sweep (Law 12 — Cursor / Minor Adventures standard)
+    const iconSvgs = Array.from(document.querySelectorAll("svg")).filter((svg) => {
+      if (!isVisible(svg)) return false;
+      const r = svg.getBoundingClientRect();
+      return r.width <= 48 && r.height <= 48 && r.width >= 8 && r.height >= 8;
+    });
+    let overscaled16pxIcons = 0;
+    let distortedIcons = 0;
+    for (const svg of iconSvgs) {
+      const r = svg.getBoundingClientRect();
+      const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+      if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
+        if (vb[2] <= 16 && vb[3] <= 16 && Math.max(r.width, r.height) >= 22) {
+          overscaled16pxIcons++;
+        }
+        const vbRatio = vb[2] / vb[3];
+        const domRatio = r.width / r.height;
+        if (Math.abs(vbRatio - domRatio) / vbRatio > 0.15) {
+          distortedIcons++;
+        }
+      }
+    }
+    if (overscaled16pxIcons > 0) {
+      warnings.push({
+        law: "Law 12 (Optical icon sizing)",
+        severity: "moderate",
+        message: `${overscaled16pxIcons} 16px-grid SVG icon(s) rendered at >= 22px; switch to 24px optical grid (1.5px stroke).`,
+      });
+    }
+    if (distortedIcons > 0) {
+      warnings.push({
+        law: "Law 12 (Icon aspect ratio)",
+        severity: "moderate",
+        message: `${distortedIcons} SVG icon(s) rendered with distorted aspect ratio (add shrink-0 / matching width & height).`,
+      });
+    }
+
     return {
       overflowPx,
       scrollWidth: document.documentElement.scrollWidth,

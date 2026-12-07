@@ -10,7 +10,7 @@ Before writing any React component or utility class, lock the visual system and 
 
 ## Prerequisites
 
-Load the `design-craft` skill and its references (`15-craft-laws.md`, `stack-and-primitives.md`).
+Load the `design-craft` skill and its references (`15-craft-laws.md`, `icon-building-system.md`, `stack-and-primitives.md`).
 
 ## Step 1 — Audit & Purge Conflicting Legacy CSS
 
@@ -33,7 +33,7 @@ Create or update `DESIGN.md` at the project root with these concrete sections:
 5. **Role-Based Typography Table:** `Role | Size (rem) | Leading | Tracking (em) | Weight | Ink Tier | Icon Size`.
    - Delete unclaimed sizes. Product UI defaults to 2 weights (`400` regular, `500` strong; optional `600` headings only if justified here). Include `font-synthesis: none`, `tabular-nums`, and self-hosted `font-display: swap` + metric-matched fallback.
 6. **Motion & Interaction Tokens:** `--ease-out: cubic-bezier(0.23, 1, 0.32, 1)`, `--ease-in-out`, `--ease-drawer`, duration ladder (`< 300ms` for standard UI), spring defaults (`bounce: 0` critically damped), and 100+/day zero-animation exclusions (`⌘K`, shortcuts).
-7. **Component & Primitive Contract:** Lock ONE primitive library (Base UI `@base-ui/react` or existing Radix/shadcn), ONE icon library (`@neaticons/react` or Lucide at uniform `1.5–1.75px` stroke), `cn()`, Sonner, `cmdk`, Recharts.
+7. **Component, Icon & Primitive Contract:** Lock ONE primitive library (Base UI `@base-ui/react` or existing Radix/shadcn), `cn()`, Sonner, `cmdk`, Recharts, and ONE unified icon system following `references/icon-building-system.md` (two optical sizes: `16px @ 1.25px` stroke for `12–20px` UI and `24px @ 1.5px` for `22px+`; 4 optical shapes; `0°/90°/45°` rounded technical construction; round caps; canonical concept-to-icon mapping table so no two icons represent the same concept).
 
 ## Step 3 — Emit Clean Tailwind v4 Token File
 

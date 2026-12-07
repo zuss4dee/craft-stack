@@ -108,12 +108,16 @@ Sizes exist because a named role needs them — not because a modular ratio gene
 - **Size-specific tracking in `em` only:** Tighten headings (`-0.02em`; display `-0.03em` to `-0.04em`), leave body at `0`, slightly positive on tiny micro-labels. Never use `px` letter-spacing. Enable `font-optical-sizing: auto`.
 - **Zero layout shift on font load:** Self-host fonts with `font-display: swap` and metric-matched fallbacks; size text in `rem` (never pure `vw` which breaks WCAG 1.4.4 zoom).
 
-## 12. Optical alignment and icon discipline
+## 12. Optical alignment and icon craft (Cursor / Minor Adventures Standard)
 
-Use one icon family and one stroke weight per surface and correct optical imbalances.
+Icons are engineered utilitarian diagrams from one hand — never bubbly toys or mismatched downloads. See `references/icon-building-system.md` for full construction geometry, optical adjustments, and shipping infrastructure.
 
-- **Do:** Match icon size to adjacent text (`13–16px` icon for `13–14px` text, `4–6px` gap), keep stroke weight uniform (`1.5px–1.75px`), add `shrink-0` (`flex-none`) and `aria-hidden="true"` on decorative icons, add `aria-label` on icon-only buttons. Apply `text-balance` on headings and `text-pretty` on paragraphs. Optically nudge asymmetric glyphs (`Play`, `Send`, triangles) by `1px` when centred inside circles.
-- **Don't:** Mix `2px` bold icons beside `1.25px` thin icons, or let flex layouts crush icons.
+- **Two optical sizes, not one stretched glyph:** Draw/use a `16 × 16` grid with **`1.25px` stroke** for `12–20px` UI controls, and switch to a `24 × 24` grid with **`1.5px` stroke** at `22px+` (never scale a 16px stroke up to 32px where it bloats to `2.5px`).
+- **Four calibrated optical shapes:** `16px` grid → Square `13×13`, Circle `14×14`, Horizontal `14×11`, Vertical `11×14` (`24px` grid → `19×19`, `21×21`, `21×17`, `17×21`). Keep natural proportions ("tall things stay tall" — never inflate narrow objects into squares).
+- **Unified technical construction:** Build from `0°`, `90°`, and `45°` straight segments with calibrated corner rounding and round stroke caps (`stroke-linecap="round"`), closed shapes over open gaps, flat slashes (`135°` top-left → bottom-right) with zero fake shadows, positive diagonals & secondary badges oriented bottom-left → top-right (`45°`), and generous monospace-inspired line extensions.
+- **Micro-optical corrections:** Cut subtle **optical breaks (ink traps)** at tight/acute stroke junctions; **thin strokes (~7–12%)** where 3+ lines converge; follow the **5-tier dot size ladder** (`1.5px` detail, `1.75px` chrome, `2.0px` punctuation/data, `2.5px` ellipsis/structural, `4.0px` notification badge); enforce **`>= 3` grid units** minimum centerline clearance ("Cuts") between overlapping shapes on a 16px grid.
+- **Implementation hygiene:** One icon family and unified stroke voice per surface; match icon size to adjacent text (`4–6px` gap), always add `shrink-0` (`flex-none`) and `aria-hidden="true"` on decorative icons, add `aria-label` on icon-only buttons, optically nudge asymmetric glyphs (`Play`, `Send`, triangles) by `0.5–1px` inside circles, and apply `text-balance` on headings / `text-pretty` on paragraphs.
+- **Don't:** Mix two icon families or mismatched strokes (`2px` bold beside `1.25px` thin), leave `< 3u` overlapping gaps that blur at 16px, force tall/wide objects into squares, or let flex layouts crush icons.
 
 ## 13. Five honest states
 

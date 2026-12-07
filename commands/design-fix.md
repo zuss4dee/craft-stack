@@ -10,7 +10,7 @@ Fix every visual, typographic, spacing, contrast, accessibility, and motion defe
 
 ## Prerequisites
 
-Load the `design-craft` skill and `references/15-craft-laws.md`. If `/tmp/craft-audit/report.json` exists from `/design-review`, read it first.
+Load the `design-craft` skill, `references/15-craft-laws.md`, and `references/icon-building-system.md`. If `/tmp/craft-audit/report.json` exists from `/design-review`, read it first.
 
 ## Surgical Fix Priority Order
 
@@ -32,6 +32,7 @@ Work strictly in priority order and never mix unrelated refactors into the diff:
 - **Law 7 (Destructive separation):** Push destructive actions away from primary saves (`ml-auto` / danger zone) and route irreversible deletes through `AlertDialog`.
 - **Law 8 & 9 (Hairlines & concentric radii):** Flatten nested cards into unboxed hairline sections; fix concentric radii (`r_inner = max(2px, r_outer - pad)`).
 - **Law 10 & 11 (Colour & typography):** Strip unprompted gradients/glows, remove hover `font-weight` jumps, enforce `font-synthesis: none`, tighten heading tracking (`-0.02em`), set `text-balance` / `text-pretty`, and ensure row/card titles are the darkest text.
+- **Law 12 (Optical alignment & icon craft):** Replace mismatched icon families/stroke weights with a single optical system (`16px @ 1.25px` stroke for `12–20px`, `24px @ 1.5px` for `22px+`), fix custom SVG geometry (`0°/90°/45°` rounded segments, round caps, natural proportions, `>= 3u` cuts, ink-trap breaks at acute junctions, 5-tier dot ladder), add `shrink-0`, and optically nudge asymmetric glyphs inside circles.
 - **Law 13 (Five honest states):** Replace `0` on unmeasured metrics with `—`; add missing empty/error/loading states.
 
 ### P2 — Motion & Glass Hygiene

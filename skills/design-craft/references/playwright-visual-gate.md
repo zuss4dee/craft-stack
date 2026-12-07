@@ -40,7 +40,7 @@ node ~/.craft-stack/scripts/visual-audit.mjs \
 1. **Zero horizontal overflow:** `document.documentElement.scrollWidth <= document.documentElement.clientWidth` on every viewport (`1440`, `1280`, `840`, `390`).
 2. **WCAG 2.1 AA via `axe-core`:** Injects `axe-core` and runs `wcag2a`, `wcag2aa`, `wcag21aa` (including `color-contrast`, accessible names, labels, landmarks, heading hierarchy). Any `critical` or `serious` violation fails the gate.
 3. **Computed font verification:** Reports `getComputedStyle(document.body).fontFamily`, `document.fonts` loaded faces, and flags accidental fallback to unstyled `Times` / `Times New Roman`.
-4. **Craft heuristic sweep:** Detects icon-only buttons missing accessible names, `<input>` elements without associated labels, `transition: all`, arbitrary `z-index >= 1000`, `h-screen` viewport pitfalls, and stranded `opacity: 0` sections.
+4. **Craft heuristic sweep:** Detects icon-only buttons missing accessible names, `<input>` elements without associated labels, `transition: all`, arbitrary `z-index >= 1000`, `h-screen` viewport pitfalls, stranded `opacity: 0` sections, overscaled `16px`-grid SVG icons rendered at `>= 22px` (should switch to `24px` optical grid), and aspect-ratio-distorted SVG icons.
 5. **Console & runtime hygiene:** Captures every `console.error`, uncaught `pageerror`, and HTTP `>= 400` failed resource request.
 6. **Multi-viewport screenshots:** Writes `{route}_{theme}_{WxH}.png` so the agent MUST open and visually inspect every screenshot before declaring work complete.
 

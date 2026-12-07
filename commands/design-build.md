@@ -13,6 +13,7 @@ Build the requested interface with precision engineering and zero generic AI slo
 1. Read `DESIGN.md` and the repo's token CSS (`@theme inline`) first. If neither exists, run `/design-spec` (or establish minimal locked tokens in `DESIGN.md`) before writing components.
 2. Load the `design-craft` skill and consult:
    - `references/15-craft-laws.md`
+   - `references/icon-building-system.md`
    - `references/stack-and-primitives.md`
    - `references/loaders-and-motion.md`
 
@@ -22,7 +23,7 @@ Build the requested interface with precision engineering and zero generic AI slo
    - Use `@base-ui/react` (or the repo's existing Radix/shadcn primitives) for dialogs, `AlertDialog`, popovers, menus, selects, tabs, tooltips, and switches. Never rebuild keyboard navigation or focus traps by hand.
    - Use native semantic HTML (`<button type="button">`, `<a href>`, `<label htmlFor>`, `<table>` / `<th>`) — never `<div onClick>`.
    - Use `cn()` (`clsx` + `tailwind-merge`) for conditional classes.
-   - Use ONE icon family at uniform stroke weight (`1.5px–1.75px`), sized to match adjacent text (`13–16px`), with `shrink-0` and `aria-hidden="true"` on decorative icons (`aria-label` on icon-only buttons).
+   - Follow `references/icon-building-system.md` for all icons: use ONE icon system with two optical sizes (`16px` grid / `1.25px` stroke for `12–20px` UI; `24px` grid / `1.5px` stroke for `22px+`), 4 optical shapes (`13×13` / `14×14` / `14×11` / `11×14` on 16px), `0°/90°/45°` rounded technical geometry, round caps, `>= 3u` cuts, ink-trap breaks, natural proportions, `shrink-0`, `aria-hidden="true"` when decorative, and `aria-label` on icon-only buttons.
 2. **Unboxed Layout & Elevation Discipline (Law 8 & 9):**
    - Place sections, lists, tables, and metrics directly on `bg-page` separated by `1px` `border-divider` hairlines and intentional spacing.
    - Reserve cards for ONE distinct object; never nest cards inside cards.
